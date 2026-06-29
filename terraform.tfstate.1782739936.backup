@@ -1,0 +1,2613 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.3",
+  "serial": 112,
+  "lineage": "ee4a40e1-7ad9-6cce-1d02-c0a523e04d67",
+  "outputs": {
+    "db_password": {
+      "value": "M1ZVgHB6igwjsdUvhcGfkUu+XJUljRD1lfjWUhSPu0s=",
+      "type": "string",
+      "sensitive": true
+    },
+    "ec2_public_ip": {
+      "value": "18.134.252.135",
+      "type": "string"
+    },
+    "rds_endpoint": {
+      "value": "production-postgres.cri6sqs0q702.eu-west-2.rds.amazonaws.com:5432",
+      "type": "string"
+    },
+    "redis_endpoint": {
+      "value": "production-redis.enqnc6.0001.euw2.cache.amazonaws.com",
+      "type": "string"
+    },
+    "vpc_id": {
+      "value": "vpc-002f5c99f452f876d",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "module": "module.compute",
+      "mode": "data",
+      "type": "aws_ami",
+      "name": "ubuntu",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "architecture": "x86_64",
+            "arn": "arn:aws:ec2:eu-west-2::image/ami-0add4e75149fe4c81",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/sda1",
+                "ebs": {
+                  "delete_on_termination": "true",
+                  "encrypted": "false",
+                  "iops": "0",
+                  "snapshot_id": "snap-05ccd877707d68c6b",
+                  "throughput": "0",
+                  "volume_initialization_rate": "0",
+                  "volume_size": "8",
+                  "volume_type": "gp2"
+                },
+                "no_device": "",
+                "virtual_name": ""
+              },
+              {
+                "device_name": "/dev/sdb",
+                "ebs": {},
+                "no_device": "",
+                "virtual_name": "ephemeral0"
+              },
+              {
+                "device_name": "/dev/sdc",
+                "ebs": {},
+                "no_device": "",
+                "virtual_name": "ephemeral1"
+              }
+            ],
+            "boot_mode": "uefi-preferred",
+            "creation_date": "2026-06-10T06:57:20.000Z",
+            "deprecation_time": "2028-06-10T06:57:20.000Z",
+            "description": "Canonical, Ubuntu, 22.04, amd64 jammy image",
+            "ena_support": true,
+            "executable_users": null,
+            "filter": [
+              {
+                "name": "name",
+                "values": [
+                  "ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"
+                ]
+              }
+            ],
+            "hypervisor": "xen",
+            "id": "ami-0add4e75149fe4c81",
+            "image_id": "ami-0add4e75149fe4c81",
+            "image_location": "amazon/ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20260610",
+            "image_owner_alias": "amazon",
+            "image_type": "machine",
+            "imds_support": "",
+            "include_deprecated": false,
+            "kernel_id": "",
+            "last_launched_time": "",
+            "most_recent": true,
+            "name": "ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20260610",
+            "name_regex": null,
+            "owner_id": "099720109477",
+            "owners": [
+              "099720109477"
+            ],
+            "platform": "",
+            "platform_details": "Linux/UNIX",
+            "product_codes": [],
+            "public": true,
+            "ramdisk_id": "",
+            "root_device_name": "/dev/sda1",
+            "root_device_type": "ebs",
+            "root_snapshot_id": "snap-05ccd877707d68c6b",
+            "sriov_net_support": "simple",
+            "state": "available",
+            "state_reason": {
+              "code": "UNSET",
+              "message": "UNSET"
+            },
+            "tags": {},
+            "timeouts": null,
+            "tpm_support": "",
+            "uefi_data": null,
+            "usage_operation": "RunInstances",
+            "virtualization_type": "hvm"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_acm_certificate",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 0,
+          "attributes": {
+            "arn": null,
+            "certificate_authority_arn": null,
+            "certificate_body": null,
+            "certificate_chain": null,
+            "domain_name": "app.example.com",
+            "domain_validation_options": [
+              {
+                "domain_name": "app.example.com",
+                "resource_record_name": "",
+                "resource_record_type": "",
+                "resource_record_value": ""
+              }
+            ],
+            "early_renewal_duration": null,
+            "id": "arn:aws:acm:eu-west-2:814302005455:certificate/a1a4dfed-6b87-4b13-8bd8-0b63bb3afd47",
+            "key_algorithm": null,
+            "not_after": null,
+            "not_before": null,
+            "options": null,
+            "pending_renewal": null,
+            "private_key": null,
+            "renewal_eligibility": null,
+            "renewal_summary": null,
+            "status": null,
+            "subject_alternative_names": [
+              "app.example.com"
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-cert"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-cert"
+            },
+            "type": null,
+            "validation_emails": null,
+            "validation_method": "DNS",
+            "validation_option": []
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "create_before_destroy": true
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "ec2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::814302005455:instance-profile/production-ec2-profile",
+            "create_date": "2026-06-29T13:06:52Z",
+            "id": "production-ec2-profile",
+            "name": "production-ec2-profile",
+            "name_prefix": "",
+            "path": "/",
+            "role": "production-ec2-role",
+            "tags": null,
+            "tags_all": {},
+            "unique_id": "AIPA33GBORDHQ7FQXK3NE"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_iam_role.ec2"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "ec2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::814302005455:role/production-ec2-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-06-29T13:06:51Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "production-ec2-role",
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "production-ec2-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-ec2-role"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-ec2-role"
+            },
+            "unique_id": "AROA33GBORDHVZ4WOFO5A"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "ec2_secrets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "production-ec2-role:production-ec2-secrets-policy",
+            "name": "production-ec2-secrets-policy",
+            "name_prefix": "",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:GetSecretValue\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3\",\"arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3\"]},{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:DeleteObject\",\"s3:HeadObject\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::food-delivery-production-814302005455/*\"},{\"Action\":[\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:s3:::food-delivery-production-814302005455\"},{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\"}]}",
+            "role": "production-ec2-role"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_iam_role.ec2",
+            "module.compute.aws_s3_bucket.uploads",
+            "module.compute.aws_secretsmanager_secret.app_secrets",
+            "module.compute.aws_secretsmanager_secret.db_password"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "ami": "ami-0add4e75149fe4c81",
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:instance/i-00338913d70183a62",
+            "associate_public_ip_address": true,
+            "availability_zone": "eu-west-2a",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_core_count": 1,
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "threads_per_core": 2
+              }
+            ],
+            "cpu_threads_per_core": 2,
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "production-ec2-profile",
+            "id": "i-00338913d70183a62",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.micro",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "production-deployer-key",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 1,
+                "http_tokens": "optional",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_partition_number": 0,
+            "primary_network_interface_id": "eni-0b59f4ae8d9d94cd5",
+            "private_dns": "ip-10-0-1-220.eu-west-2.compute.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "10.0.1.220",
+            "public_dns": "ec2-18-134-252-135.eu-west-2.compute.amazonaws.com",
+            "public_ip": "18.134.252.135",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/sda1",
+                "encrypted": false,
+                "iops": 100,
+                "kms_key_id": "",
+                "tags": {},
+                "tags_all": {},
+                "throughput": 0,
+                "volume_id": "vol-0d0e3bcf0e833852c",
+                "volume_size": 8,
+                "volume_type": "gp2"
+              }
+            ],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-0945b4d46160f8273",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-app-server"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-app-server"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": "704fa9fa040609e736733cb715dd70b3115ed4b4",
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-0cbe0417b7ec8fd41"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.ec2",
+            "module.compute.aws_key_pair.deployer",
+            "module.compute.data.aws_ami.ubuntu",
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_subnet.public",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_key_pair",
+      "name": "deployer",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:key-pair/production-deployer-key",
+            "fingerprint": "6b:9c:70:aa:41:5d:86:8f:ac:cb:94:46:56:14:af:30",
+            "id": "production-deployer-key",
+            "key_name": "production-deployer-key",
+            "key_name_prefix": "",
+            "key_pair_id": "key-0d59497b9dd9d7271",
+            "key_type": "rsa",
+            "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCzH6q+DUuWB8KBy8BjA0HCOH0SSLRU4imbzKRnI2mDq9t41+2xbyvyfs7uzrJJqZIW1vEX5f7fefLWSA0MV0LTydytKvg1W6lAg8c8dFXItJMjHGbb/m/Ftqpl5pLDsJaiARS5iebDpFJ+wEgoJJsyXAm4EIBSO5olXx8RZoSc8p/cWp8w8lQ3WU8Cs8rX0Mt8USERDkqTVLQWNINvC9IKdIvfKdeKR5V4wt/x7/FiBk/X1mRt+6wspsRUegD4QG9GqEVs4sdvEtgCBhGnRF1zC7/Jsm9hZnNR+aK0rw86n5C3s1d4LR4ltY7keOrfY8QX83kWhxwgfdMxO6OdwVR83oiJmQFD3RDyeXD+MeucCpW/cQmE8PLIWX8LrOtX33dJL+3S0/BHxRY4Tqp7wW7qelm2qaKpC82rqjVKtpIuZ5Be3j0L5ld/h3mPZlAi0wWzX/j5JOPouiXxaoR2/hrVwt1WpclgT/DAUbOwqQDJV8CBuC5tRl3Fd/Gny1aHqCZfdZJ87TWaZ9ffG1dAa03+wFq5eaosun+9BdygWE1TzdcPKWRPqeeJZc7obIGRAzYtjWveNOyu1miUompeTTjUXFL+MUtsfczFgQc2cVlk5K2eNxAEYxNFKBlrXoHcuXtNe27B8pgWBXCniuO4U7dWp//Z8kXbBij3mlNJRKC37w== nonsobarn@gmail.com",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-deployer-key"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-deployer-key"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:eu-west-2:814302005455:targetgroup/production-app-tg/88ce8bec3d6e3dba",
+            "arn_suffix": "targetgroup/production-app-tg/88ce8bec3d6e3dba",
+            "connection_termination": null,
+            "deregistration_delay": "300",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 30,
+                "matcher": "200",
+                "path": "/health",
+                "port": "traffic-port",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 3
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:814302005455:targetgroup/production-app-tg/88ce8bec3d6e3dba",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "production-app-tg",
+            "name_prefix": "",
+            "port": 3000,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-app-tg"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-app-tg"
+            },
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "instance",
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_lb_target_group_attachment",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "availability_zone": null,
+            "id": "arn:aws:elasticloadbalancing:eu-west-2:814302005455:targetgroup/production-app-tg/88ce8bec3d6e3dba-20260629131243601300000009",
+            "port": 3000,
+            "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-2:814302005455:targetgroup/production-app-tg/88ce8bec3d6e3dba",
+            "target_id": "i-00338913d70183a62"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.ec2",
+            "module.compute.aws_instance.app",
+            "module.compute.aws_key_pair.deployer",
+            "module.compute.aws_lb_target_group.app",
+            "module.compute.data.aws_ami.ubuntu",
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_subnet.public",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::food-delivery-production-814302005455",
+            "bucket": "food-delivery-production-814302005455",
+            "bucket_domain_name": "food-delivery-production-814302005455.s3.amazonaws.com",
+            "bucket_prefix": "",
+            "bucket_regional_domain_name": "food-delivery-production-814302005455.s3.eu-west-2.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "fc52f1f25a6d0387bf0e45407b36cacd0c101fb92cac7477f4a47a6ab2a276ad",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3GKZC51ZF0DB4",
+            "id": "food-delivery-production-814302005455",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "eu-west-2",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "food-delivery-production-814302005455"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "food-delivery-production-814302005455"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": false,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_s3_bucket_cors_configuration",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "food-delivery-production-814302005455",
+            "cors_rule": [
+              {
+                "allowed_headers": [
+                  "*"
+                ],
+                "allowed_methods": [
+                  "GET",
+                  "POST",
+                  "PUT"
+                ],
+                "allowed_origins": [
+                  "*"
+                ],
+                "expose_headers": [],
+                "id": "",
+                "max_age_seconds": 3000
+              }
+            ],
+            "expected_bucket_owner": "",
+            "id": "food-delivery-production-814302005455"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_s3_bucket.uploads"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "food-delivery-production-814302005455",
+            "id": "food-delivery-production-814302005455",
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_s3_bucket.uploads"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "uploads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "food-delivery-production-814302005455",
+            "expected_bucket_owner": "",
+            "id": "food-delivery-production-814302005455",
+            "mfa": null,
+            "versioning_configuration": [
+              {
+                "mfa_delete": "",
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_s3_bucket.uploads"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_secretsmanager_secret",
+      "name": "app_secrets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3",
+            "description": "All application environment variables",
+            "force_overwrite_replica_secret": false,
+            "id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3",
+            "kms_key_id": "",
+            "name": "production/myapp/app-secrets",
+            "name_prefix": "",
+            "policy": "",
+            "recovery_window_in_days": 30,
+            "replica": [],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-app-secrets"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-app-secrets"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_secretsmanager_secret",
+      "name": "db_password",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3",
+            "description": "RDS PostgreSQL master password",
+            "force_overwrite_replica_secret": false,
+            "id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3",
+            "kms_key_id": "",
+            "name": "production/myapp/db-password",
+            "name_prefix": "",
+            "policy": "",
+            "recovery_window_in_days": 30,
+            "replica": [],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-db-password"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-db-password"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_secretsmanager_secret_version",
+      "name": "app_secrets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3",
+            "has_secret_string_wo": null,
+            "id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3|terraform-20260629131223643100000007",
+            "secret_binary": "",
+            "secret_id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/app-secrets-FyyPP3",
+            "secret_string": "{\"AWS_REGION\":\"eu-west-2\",\"AWS_S3_BUCKET\":\"food-delivery-production-814302005455\",\"AWS_S3_PUBLIC_URL\":\"https://food-delivery-production-814302005455.s3.eu-west-2.amazonaws.com\",\"DB_HOST\":\"production-postgres.cri6sqs0q702.eu-west-2.rds.amazonaws.com:5432\",\"DB_NAME\":\"myapp\",\"DB_PASSWORD\":\"M1ZVgHB6igwjsdUvhcGfkUu+XJUljRD1lfjWUhSPu0s=\",\"DB_PORT\":\"5432\",\"DB_USERNAME\":\"myapp_admin\",\"DEFAULT_EMAIL_PROVIDER\":\"sendgrid\",\"JWT_ACCESS_TOKEN_EXPIRATION\":\"15m\",\"JWT_REFRESH_TOKEN_EXPIRATION\":\"7d\",\"JWT_REFRESH_TOKEN_SECRET\":\"REPLACE_ME\",\"JWT_SECRET\":\"REPLACE_ME\",\"NODE_ENV\":\"production\",\"PAYSTACK_CURRENCY\":\"NGN\",\"PAYSTACK_PUBLIC_KEY\":\"REPLACE_ME\",\"PAYSTACK_SECRET_KEY\":\"REPLACE_ME\",\"PAYSTACK_WEBHOOK_SECRET\":\"REPLACE_ME\",\"PORT\":\"3000\",\"REDIS_HOST\":\"production-redis.enqnc6.0001.euw2.cache.amazonaws.com\",\"REDIS_PORT\":\"6379\",\"SENDGRID_API_KEY\":\"REPLACE_ME\",\"SENDGRID_FROM_EMAIL\":\"REPLACE_ME\",\"SENDGRID_FROM_NAME\":\"Food Delivery App\",\"STORAGE_PROVIDER\":\"aws\",\"TWILIO_ACCOUNT_SID\":\"REPLACE_ME\",\"TWILIO_AUTH_TOKEN\":\"REPLACE_ME\",\"TWILIO_PHONE_NUMBER\":\"REPLACE_ME\"}",
+            "secret_string_wo": null,
+            "secret_string_wo_version": null,
+            "version_id": "terraform-20260629131223643100000007",
+            "version_stages": [
+              "AWSCURRENT"
+            ]
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_binary"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_string"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_string_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_secretsmanager_secret.app_secrets",
+            "module.database.aws_db_instance.main",
+            "module.database.aws_db_subnet_group.main",
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_secretsmanager_secret_version",
+      "name": "db_password",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3",
+            "has_secret_string_wo": null,
+            "id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3|terraform-20260629131201414300000006",
+            "secret_binary": "",
+            "secret_id": "arn:aws:secretsmanager:eu-west-2:814302005455:secret:production/myapp/db-password-7AK8c3",
+            "secret_string": "{\"dbname\":\"myapp\",\"host\":\"production-postgres.cri6sqs0q702.eu-west-2.rds.amazonaws.com:5432\",\"password\":\"M1ZVgHB6igwjsdUvhcGfkUu+XJUljRD1lfjWUhSPu0s=\",\"username\":\"myapp_admin\"}",
+            "secret_string_wo": null,
+            "secret_string_wo_version": null,
+            "version_id": "terraform-20260629131201414300000006",
+            "version_stages": [
+              "AWSCURRENT"
+            ]
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_binary"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_string"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "secret_string_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_secretsmanager_secret.db_password",
+            "module.database.aws_db_instance.main",
+            "module.database.aws_db_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "address": "production-postgres.cri6sqs0q702.eu-west-2.rds.amazonaws.com",
+            "allocated_storage": 20,
+            "allow_major_version_upgrade": null,
+            "apply_immediately": false,
+            "arn": "arn:aws:rds:eu-west-2:814302005455:db:production-postgres",
+            "auto_minor_version_upgrade": true,
+            "availability_zone": "eu-west-2b",
+            "backup_retention_period": 0,
+            "backup_target": "region",
+            "backup_window": "04:10-04:40",
+            "blue_green_update": [],
+            "ca_cert_identifier": "rds-ca-rsa2048-g1",
+            "character_set_name": "",
+            "copy_tags_to_snapshot": false,
+            "custom_iam_instance_profile": "",
+            "customer_owned_ip_enabled": false,
+            "database_insights_mode": "standard",
+            "db_name": "myapp",
+            "db_subnet_group_name": "production-db-subnet-group",
+            "dedicated_log_volume": false,
+            "delete_automated_backups": true,
+            "deletion_protection": false,
+            "domain": "",
+            "domain_auth_secret_arn": "",
+            "domain_dns_ips": null,
+            "domain_fqdn": "",
+            "domain_iam_role_name": "",
+            "domain_ou": "",
+            "enabled_cloudwatch_logs_exports": null,
+            "endpoint": "production-postgres.cri6sqs0q702.eu-west-2.rds.amazonaws.com:5432",
+            "engine": "postgres",
+            "engine_lifecycle_support": "open-source-rds-extended-support",
+            "engine_version": "15",
+            "engine_version_actual": "15.17",
+            "final_snapshot_identifier": null,
+            "hosted_zone_id": "Z1TTGA775OQIYO",
+            "iam_database_authentication_enabled": false,
+            "id": "db-OGRCSHX7IT6VTNJNMLPOJ7LNSI",
+            "identifier": "production-postgres",
+            "identifier_prefix": "",
+            "instance_class": "db.t3.micro",
+            "iops": 0,
+            "kms_key_id": "",
+            "latest_restorable_time": "",
+            "license_model": "postgresql-license",
+            "listener_endpoint": [],
+            "maintenance_window": "wed:02:54-wed:03:24",
+            "manage_master_user_password": null,
+            "master_user_secret": [],
+            "master_user_secret_kms_key_id": null,
+            "max_allocated_storage": 0,
+            "monitoring_interval": 0,
+            "monitoring_role_arn": "",
+            "multi_az": false,
+            "nchar_character_set_name": "",
+            "network_type": "IPV4",
+            "option_group_name": "default:postgres-15",
+            "parameter_group_name": "default.postgres15",
+            "password": "M1ZVgHB6igwjsdUvhcGfkUu+XJUljRD1lfjWUhSPu0s=",
+            "password_wo": null,
+            "password_wo_version": null,
+            "performance_insights_enabled": false,
+            "performance_insights_kms_key_id": "",
+            "performance_insights_retention_period": 0,
+            "port": 5432,
+            "publicly_accessible": false,
+            "replica_mode": "",
+            "replicas": [],
+            "replicate_source_db": "",
+            "resource_id": "db-OGRCSHX7IT6VTNJNMLPOJ7LNSI",
+            "restore_to_point_in_time": [],
+            "s3_import": [],
+            "skip_final_snapshot": true,
+            "snapshot_identifier": null,
+            "status": "available",
+            "storage_encrypted": false,
+            "storage_throughput": 0,
+            "storage_type": "gp2",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-postgres"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-postgres"
+            },
+            "timeouts": null,
+            "timezone": "",
+            "upgrade_storage_config": null,
+            "username": "myapp_admin",
+            "vpc_security_group_ids": [
+              "sg-0dccb6d573b84cfca"
+            ]
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "password_wo"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6NDgwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "module.database.aws_db_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "aws_db_subnet_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:rds:eu-west-2:814302005455:subgrp:production-db-subnet-group",
+            "description": "Managed by Terraform",
+            "id": "production-db-subnet-group",
+            "name": "production-db-subnet-group",
+            "name_prefix": "",
+            "subnet_ids": [
+              "subnet-08d8deb25556b27fc",
+              "subnet-0b65f4ad4900e7cdc"
+            ],
+            "supported_network_types": [
+              "IPV4"
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-db-subnet-group"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-db-subnet-group"
+            },
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "aws_elasticache_cluster",
+      "name": "redis",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "apply_immediately": null,
+            "arn": "arn:aws:elasticache:eu-west-2:814302005455:cluster:production-redis",
+            "auto_minor_version_upgrade": "true",
+            "availability_zone": "eu-west-2a",
+            "az_mode": "single-az",
+            "cache_nodes": [
+              {
+                "address": "production-redis.enqnc6.0001.euw2.cache.amazonaws.com",
+                "availability_zone": "eu-west-2a",
+                "id": "0001",
+                "outpost_arn": "",
+                "port": 6379
+              }
+            ],
+            "cluster_address": null,
+            "cluster_id": "production-redis",
+            "configuration_endpoint": null,
+            "engine": "redis",
+            "engine_version": "7.0",
+            "engine_version_actual": "7.0.7",
+            "final_snapshot_identifier": null,
+            "id": "production-redis",
+            "ip_discovery": "ipv4",
+            "log_delivery_configuration": [],
+            "maintenance_window": "mon:00:00-mon:01:00",
+            "network_type": "ipv4",
+            "node_type": "cache.t3.micro",
+            "notification_topic_arn": null,
+            "num_cache_nodes": 1,
+            "outpost_mode": null,
+            "parameter_group_name": "default.redis7",
+            "port": 6379,
+            "preferred_availability_zones": null,
+            "preferred_outpost_arn": "",
+            "replication_group_id": "",
+            "security_group_ids": [
+              "sg-0d4ab48b7a13665ea"
+            ],
+            "snapshot_arns": null,
+            "snapshot_name": null,
+            "snapshot_retention_limit": 0,
+            "snapshot_window": "03:30-04:30",
+            "subnet_group_name": "production-redis-subnet-group",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-redis"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-redis"
+            },
+            "timeouts": null,
+            "transit_encryption_enabled": false
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoyNDAwMDAwMDAwMDAwLCJkZWxldGUiOjI0MDAwMDAwMDAwMDAsInVwZGF0ZSI6NDgwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.database",
+      "mode": "managed",
+      "type": "aws_elasticache_subnet_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticache:eu-west-2:814302005455:subnetgroup:production-redis-subnet-group",
+            "description": "Managed by Terraform",
+            "id": "production-redis-subnet-group",
+            "name": "production-redis-subnet-group",
+            "subnet_ids": [
+              "subnet-08d8deb25556b27fc",
+              "subnet-0b65f4ad4900e7cdc"
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-redis-subnet-group"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-redis-subnet-group"
+            },
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:logs:eu-west-2:814302005455:log-group:/myapp/production/application",
+            "id": "/myapp/production/application",
+            "kms_key_id": "",
+            "log_group_class": "STANDARD",
+            "name": "/myapp/production/application",
+            "name_prefix": "",
+            "retention_in_days": 30,
+            "skip_destroy": false,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-app-logs"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-app-logs"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "ec2_cpu_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "EC2 CPU above 80% for 4 minutes",
+            "alarm_name": "production-ec2-cpu-high",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-ec2-cpu-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "InstanceId": "i-00338913d70183a62"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 2,
+            "extended_statistic": "",
+            "id": "production-ec2-cpu-high",
+            "insufficient_data_actions": null,
+            "metric_name": "CPUUtilization",
+            "metric_query": [],
+            "namespace": "AWS/EC2",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 120,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 80,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.ec2",
+            "module.compute.aws_instance.app",
+            "module.compute.aws_key_pair.deployer",
+            "module.compute.data.aws_ami.ubuntu",
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_subnet.public",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "ec2_memory_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "EC2 memory above 85% for 4 minutes",
+            "alarm_name": "production-ec2-memory-high",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-ec2-memory-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "InstanceId": "i-00338913d70183a62"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 2,
+            "extended_statistic": "",
+            "id": "production-ec2-memory-high",
+            "insufficient_data_actions": null,
+            "metric_name": "mem_used_percent",
+            "metric_query": [],
+            "namespace": "CWAgent",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 120,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 85,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.ec2",
+            "module.compute.aws_instance.app",
+            "module.compute.aws_key_pair.deployer",
+            "module.compute.data.aws_ami.ubuntu",
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_subnet.public",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "rds_connections_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "RDS connections above 80",
+            "alarm_name": "production-rds-connections-high",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-rds-connections-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "DBInstanceIdentifier": "production-postgres"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 2,
+            "extended_statistic": "",
+            "id": "production-rds-connections-high",
+            "insufficient_data_actions": null,
+            "metric_name": "DatabaseConnections",
+            "metric_query": [],
+            "namespace": "AWS/RDS",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 120,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 80,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.database.aws_db_instance.main",
+            "module.database.aws_db_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "rds_cpu_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "RDS CPU above 80% for 4 minutes",
+            "alarm_name": "production-rds-cpu-high",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-rds-cpu-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "DBInstanceIdentifier": "production-postgres"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 2,
+            "extended_statistic": "",
+            "id": "production-rds-cpu-high",
+            "insufficient_data_actions": null,
+            "metric_name": "CPUUtilization",
+            "metric_query": [],
+            "namespace": "AWS/RDS",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 120,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 80,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.database.aws_db_instance.main",
+            "module.database.aws_db_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "rds_storage_low",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "RDS free storage below 5GB",
+            "alarm_name": "production-rds-storage-low",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-rds-storage-low",
+            "comparison_operator": "LessThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "DBInstanceIdentifier": "production-postgres"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 1,
+            "extended_statistic": "",
+            "id": "production-rds-storage-low",
+            "insufficient_data_actions": null,
+            "metric_name": "FreeStorageSpace",
+            "metric_query": [],
+            "namespace": "AWS/RDS",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 300,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 5368709120,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.database.aws_db_instance.main",
+            "module.database.aws_db_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "redis_cpu_high",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "actions_enabled": true,
+            "alarm_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "alarm_description": "Redis CPU above 80%",
+            "alarm_name": "production-redis-cpu-high",
+            "arn": "arn:aws:cloudwatch:eu-west-2:814302005455:alarm:production-redis-cpu-high",
+            "comparison_operator": "GreaterThanThreshold",
+            "datapoints_to_alarm": 0,
+            "dimensions": {
+              "CacheClusterId": "production-redis"
+            },
+            "evaluate_low_sample_count_percentiles": "",
+            "evaluation_periods": 2,
+            "extended_statistic": "",
+            "id": "production-redis-cpu-high",
+            "insufficient_data_actions": null,
+            "metric_name": "CPUUtilization",
+            "metric_query": [],
+            "namespace": "AWS/ElastiCache",
+            "ok_actions": [
+              "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+            ],
+            "period": 120,
+            "statistic": "Average",
+            "tags": {
+              "Environment": "production"
+            },
+            "tags_all": {
+              "Environment": "production"
+            },
+            "threshold": 80,
+            "threshold_metric_id": "",
+            "treat_missing_data": "missing",
+            "unit": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.database.aws_elasticache_cluster.redis",
+            "module.database.aws_elasticache_subnet_group.main",
+            "module.monitoring.aws_sns_topic.alerts",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_sns_topic",
+      "name": "alerts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "application_failure_feedback_role_arn": "",
+            "application_success_feedback_role_arn": "",
+            "application_success_feedback_sample_rate": 0,
+            "archive_policy": "",
+            "arn": "arn:aws:sns:eu-west-2:814302005455:production-alerts",
+            "beginning_archive_time": "",
+            "content_based_deduplication": false,
+            "delivery_policy": "",
+            "display_name": "",
+            "fifo_throughput_scope": "",
+            "fifo_topic": false,
+            "firehose_failure_feedback_role_arn": "",
+            "firehose_success_feedback_role_arn": "",
+            "firehose_success_feedback_sample_rate": 0,
+            "http_failure_feedback_role_arn": "",
+            "http_success_feedback_role_arn": "",
+            "http_success_feedback_sample_rate": 0,
+            "id": "arn:aws:sns:eu-west-2:814302005455:production-alerts",
+            "kms_master_key_id": "",
+            "lambda_failure_feedback_role_arn": "",
+            "lambda_success_feedback_role_arn": "",
+            "lambda_success_feedback_sample_rate": 0,
+            "name": "production-alerts",
+            "name_prefix": "",
+            "owner": "814302005455",
+            "policy": "{\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"814302005455\"}},\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Resource\":\"arn:aws:sns:eu-west-2:814302005455:production-alerts\",\"Sid\":\"__default_statement_ID\"}],\"Version\":\"2008-10-17\"}",
+            "signature_version": 0,
+            "sqs_failure_feedback_role_arn": "",
+            "sqs_success_feedback_role_arn": "",
+            "sqs_success_feedback_sample_rate": 0,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-alerts"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-alerts"
+            },
+            "tracing_config": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_sns_topic_subscription",
+      "name": "alerts_email",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:sns:eu-west-2:814302005455:production-alerts:fc209512-4ea1-4ec5-bd78-93a52bc2bdb0",
+            "confirmation_timeout_in_minutes": 1,
+            "confirmation_was_authenticated": false,
+            "delivery_policy": "",
+            "endpoint": "nonsobarn@gmail.com",
+            "endpoint_auto_confirms": false,
+            "filter_policy": "",
+            "filter_policy_scope": "",
+            "id": "arn:aws:sns:eu-west-2:814302005455:production-alerts:fc209512-4ea1-4ec5-bd78-93a52bc2bdb0",
+            "owner_id": "814302005455",
+            "pending_confirmation": true,
+            "protocol": "email",
+            "raw_message_delivery": false,
+            "redrive_policy": "",
+            "replay_policy": "",
+            "subscription_role_arn": "",
+            "topic_arn": "arn:aws:sns:eu-west-2:814302005455:production-alerts"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.monitoring.aws_sns_topic.alerts"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:internet-gateway/igw-071e1dfbe3f8db75d",
+            "id": "igw-071e1dfbe3f8db75d",
+            "owner_id": "814302005455",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-igw"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-igw"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:route-table/rtb-08dcd219a2ca6d3ee",
+            "id": "rtb-08dcd219a2ca6d3ee",
+            "owner_id": "814302005455",
+            "propagating_vgws": [],
+            "route": [],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-private-rt"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-private-rt"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:route-table/rtb-0ad4b3fcbbf474d2a",
+            "id": "rtb-0ad4b3fcbbf474d2a",
+            "owner_id": "814302005455",
+            "propagating_vgws": [],
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-071e1dfbe3f8db75d",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Environment": "production",
+              "Name": "production-public-rt"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-public-rt"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_internet_gateway.main",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-053496982525706f3",
+            "route_table_id": "rtb-08dcd219a2ca6d3ee",
+            "subnet_id": "subnet-0b65f4ad4900e7cdc",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_route_table.private",
+            "module.networking.aws_subnet.private_a",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0ffe210f564adcd97",
+            "route_table_id": "rtb-08dcd219a2ca6d3ee",
+            "subnet_id": "subnet-08d8deb25556b27fc",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_route_table.private",
+            "module.networking.aws_subnet.private_b",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0a65b93dcafa1a5af",
+            "route_table_id": "rtb-0ad4b3fcbbf474d2a",
+            "subnet_id": "subnet-0945b4d46160f8273",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_internet_gateway.main",
+            "module.networking.aws_route_table.public",
+            "module.networking.aws_subnet.public",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:subnet/subnet-0b65f4ad4900e7cdc",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0b65f4ad4900e7cdc",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "814302005455",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-private-subnet-a"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-private-subnet-a"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:subnet/subnet-08d8deb25556b27fc",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2b",
+            "availability_zone_id": "euw2-az3",
+            "cidr_block": "10.0.3.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-08d8deb25556b27fc",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "814302005455",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-private-subnet-b"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-private-subnet-b"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:subnet/subnet-0945b4d46160f8273",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0945b4d46160f8273",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "outpost_arn": "",
+            "owner_id": "814302005455",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-public-subnet"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-public-subnet"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:vpc/vpc-002f5c99f452f876d",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-0404997e6a08b28b1",
+            "default_route_table_id": "rtb-0180f9a6840668162",
+            "default_security_group_id": "sg-08749c3b12984ee89",
+            "dhcp_options_id": "dopt-0b91c6d2f6b7362ff",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-002f5c99f452f876d",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0180f9a6840668162",
+            "owner_id": "814302005455",
+            "tags": {
+              "Environment": "production",
+              "Name": "production-vpc"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-vpc"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:security-group/sg-0972e2ff49abdfaf7",
+            "description": "Security group for Application Load Balancer",
+            "egress": [],
+            "id": "sg-0972e2ff49abdfaf7",
+            "ingress": [],
+            "name": "production-alb-sg",
+            "name_prefix": "",
+            "owner_id": "814302005455",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-alb-sg"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-alb-sg"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "ec2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:security-group/sg-0cbe0417b7ec8fd41",
+            "description": "Security group for EC2 application server",
+            "egress": [],
+            "id": "sg-0cbe0417b7ec8fd41",
+            "ingress": [],
+            "name": "production-ec2-sg",
+            "name_prefix": "",
+            "owner_id": "814302005455",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-ec2-sg"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-ec2-sg"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "rds",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:security-group/sg-0dccb6d573b84cfca",
+            "description": "Security group for RDS PostgreSQL",
+            "egress": [],
+            "id": "sg-0dccb6d573b84cfca",
+            "ingress": [],
+            "name": "production-rds-sg",
+            "name_prefix": "",
+            "owner_id": "814302005455",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-rds-sg"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-rds-sg"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "redis",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:814302005455:security-group/sg-0d4ab48b7a13665ea",
+            "description": "Security group for ElastiCache Redis",
+            "egress": [],
+            "id": "sg-0d4ab48b7a13665ea",
+            "ingress": [],
+            "name": "production-redis-sg",
+            "name_prefix": "",
+            "owner_id": "814302005455",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "production",
+              "Name": "production-redis-sg"
+            },
+            "tags_all": {
+              "Environment": "production",
+              "Name": "production-redis-sg"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-002f5c99f452f876d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "alb_inbound_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "description": "Allow HTTP from internet for redirect",
+            "from_port": 80,
+            "id": "sgrule-406800420",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0972e2ff49abdfaf7",
+            "security_group_rule_id": "sgr-00f2bd2b2d9832ea2",
+            "self": false,
+            "source_security_group_id": null,
+            "timeouts": null,
+            "to_port": 80,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.alb"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "alb_inbound_https",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "description": "Allow HTTPS from internet",
+            "from_port": 443,
+            "id": "sgrule-801919689",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0972e2ff49abdfaf7",
+            "security_group_rule_id": "sgr-01891d8e16f2dac4c",
+            "self": false,
+            "source_security_group_id": null,
+            "timeouts": null,
+            "to_port": 443,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.alb"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "alb_outbound",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "description": "Allow all outbound",
+            "from_port": 0,
+            "id": "sgrule-1419767306",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "-1",
+            "security_group_id": "sg-0972e2ff49abdfaf7",
+            "security_group_rule_id": "sgr-0ff8b8d936a28416b",
+            "self": false,
+            "source_security_group_id": null,
+            "timeouts": null,
+            "to_port": 0,
+            "type": "egress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.alb"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "ec2_inbound_app",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": null,
+            "description": "Allow app traffic from ALB",
+            "from_port": 3000,
+            "id": "sgrule-323359107",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0cbe0417b7ec8fd41",
+            "security_group_rule_id": "sgr-0826fe37ed83321fd",
+            "self": false,
+            "source_security_group_id": "sg-0972e2ff49abdfaf7",
+            "timeouts": null,
+            "to_port": 3000,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.alb",
+            "module.security.aws_security_group.ec2"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "ec2_inbound_ssh",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [
+              "102.216.180.135/32"
+            ],
+            "description": "Allow SSH from developer IP",
+            "from_port": 22,
+            "id": "sgrule-599532404",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0cbe0417b7ec8fd41",
+            "security_group_rule_id": "sgr-0acecddf8bb965aaa",
+            "self": false,
+            "source_security_group_id": null,
+            "timeouts": null,
+            "to_port": 22,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "ec2_outbound",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "description": "Allow all outbound",
+            "from_port": 0,
+            "id": "sgrule-3961230371",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "-1",
+            "security_group_id": "sg-0cbe0417b7ec8fd41",
+            "security_group_rule_id": "sgr-09b8e5f3e55790709",
+            "self": false,
+            "source_security_group_id": null,
+            "timeouts": null,
+            "to_port": 0,
+            "type": "egress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "rds_inbound",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": null,
+            "description": "Allow Postgres from EC2",
+            "from_port": 5432,
+            "id": "sgrule-781541120",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0dccb6d573b84cfca",
+            "security_group_rule_id": "sgr-00699802306871cf0",
+            "self": false,
+            "source_security_group_id": "sg-0cbe0417b7ec8fd41",
+            "timeouts": null,
+            "to_port": 5432,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.rds"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.security",
+      "mode": "managed",
+      "type": "aws_security_group_rule",
+      "name": "redis_inbound",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "cidr_blocks": null,
+            "description": "Allow Redis from EC2",
+            "from_port": 6379,
+            "id": "sgrule-2949724648",
+            "ipv6_cidr_blocks": null,
+            "prefix_list_ids": null,
+            "protocol": "tcp",
+            "security_group_id": "sg-0d4ab48b7a13665ea",
+            "security_group_rule_id": "sgr-0ace1cf2f19e927db",
+            "self": false,
+            "source_security_group_id": "sg-0cbe0417b7ec8fd41",
+            "timeouts": null,
+            "to_port": 6379,
+            "type": "ingress"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9LCJzY2hlbWFfdmVyc2lvbiI6IjIifQ==",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.security.aws_security_group.ec2",
+            "module.security.aws_security_group.redis"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
